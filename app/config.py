@@ -12,3 +12,4 @@ TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
 BRAND_NAME = os.getenv("BRAND_NAME", "AniM | Cloud & Java Architect")
 BRAND_HANDLE = os.getenv("BRAND_HANDLE", "@archwithanim")
 OUTPUT_DIR = os.getenv("OUTPUT_DIR", "output")
+API_KEY = os.getenv("API_KEY", "")  # secret the API requires in the X-API-Key header

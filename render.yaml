@@ -1,9 +1,12 @@
 services:
-  - type: cron
+  - type: web
     name: instagram-content-agent
     runtime: docker
-    schedule: "30 3 * * *"   # 03:30 UTC daily (09:00 IST)
+    plan: free
+    healthCheckPath: /health
     envVars:
+      - key: API_KEY
+        generateValue: true      # Render creates a random secret; read it in the dashboard
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: TELEGRAM_BOT_TOKEN

@@ -30,25 +30,20 @@ def build_message(post: dict) -> str:
     return "\n".join(parts)
 
 
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--topic", help="override the topic for today")
-    ap.add_argument("--sample", action="store_true", help="use the built-in sample post (no API calls)")
-    ap.add_argument("--no-review", action="store_true", help="skip the reviewer pass")
-    ap.add_argument("--no-telegram", action="store_true", help="only save files, do not send")
-    args = ap.parse_args(argv)
-
-    if args.sample:
+def run_pipeline(topic: str | None = None, sample: bool = False, review: bool = True,
+                 telegram: bool = True) -> dict:
+    """Generate one post, render slides, optionally send to Telegram. Used by the CLI and the API."""
+    if sample:
         post = validate_post(dict(SAMPLE_POST))
     else:
         from .reviewer import review_post
         from .strategist import pick_topic
         from .writer import write_post
 
-        pick = {"topic": args.topic, "pillar": ""} if args.topic else pick_topic()
+        pick = {"topic": topic, "pillar": ""} if topic else pick_topic()
         print(f"Topic: {pick['topic']}")
         post = write_post(pick["topic"], pick.get("pillar", ""))
-        if not args.no_review:
+        if review:
             post = review_post(post)
 
     out_dir = Path(config.OUTPUT_DIR) / f"{date.today().isoformat()}-{_slug(post['title'])}"
@@ -58,11 +53,24 @@ def main(argv=None) -> int:
     (out_dir / "caption.txt").write_text(message)
     print(f"Saved {len(images)} slides to {out_dir}")
 
-    if not args.no_telegram:
+    if telegram:
         from .telegram_client import send_post
 
         send_post(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_CHAT_ID, images, message)
         print("Sent to Telegram.")
+    return {"title": post["title"], "slides": len(images), "out_dir": str(out_dir),
+            "sent_to_telegram": telegram, "review_notes": post.get("review_notes", [])}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--topic", help="override the topic for today")
+    ap.add_argument("--sample", action="store_true", help="use the built-in sample post (no API calls)")
+    ap.add_argument("--no-review", action="store_true", help="skip the reviewer pass")
+    ap.add_argument("--no-telegram", action="store_true", help="only save files, do not send")
+    args = ap.parse_args(argv)
+    run_pipeline(topic=args.topic, sample=args.sample, review=not args.no_review,
+                 telegram=not args.no_telegram)
     return 0
 
 
