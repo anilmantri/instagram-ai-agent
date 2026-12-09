@@ -37,10 +37,29 @@ Always read the slides and the REVIEWER NOTES message before posting: accuracy i
 - Colors: `THEME` in `app/renderer.py`
 - Voice and rules: `SYSTEM` prompt in `app/writer.py`
 
-## Deploy on Render (optional)
-`render.yaml` defines a daily cron job (runs 03:30 UTC = 09:00 IST). Push to GitHub, create a
-Blueprint in Render from the repo, and set the secret env vars in the dashboard. Check Render's
-current docs for the `render.yaml` fields and plan prices before deploying.
+## Run as an API with Swagger (press a button each day)
+```bash
+export API_KEY=<long random secret>        # or set it in .env
+uvicorn app.api:app --reload               # then open http://localhost:8000/docs
+```
+In Swagger click **Authorize**, paste the key, open **POST /generate** and press **Execute**.
+It returns `202 started` immediately; the slides arrive in Telegram about a minute later.
+`GET /status` shows idle / running / done / failed. `GET /health` is open for health checks.
+Only one job runs at a time (a second press returns 409). With no `API_KEY` set the server
+refuses all requests.
+
+## Deploy on Render (free web service)
+`render.yaml` defines a free web service that runs the API. Push to GitHub, create a Blueprint,
+set `ANTHROPIC_API_KEY`, `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, and read the generated
+`API_KEY` from the service's Environment tab. Your Swagger page is `https://<service>.onrender.com/docs`.
+Free services sleep after inactivity, so the first request can take up to a minute to wake it.
+Check Render's current docs for free-plan limits and the `generateValue` field.
+A free external scheduler (e.g. cron-job.org) can later call `POST /generate` daily with the
+`X-API-Key` header.
+
+## Alternative: Render cron job (paid, about $1/month)
+Replace the service in `render.yaml` with a `type: cron` entry (see Render docs) and set the
+Docker command to `python -m app.main`.
 
 ## Next phases
 Auto-publish via the Instagram Graph API (needs public image URLs, e.g. Cloudflare R2),
