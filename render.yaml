@@ -1,0 +1,18 @@
+services:
+  - type: cron
+    name: instagram-content-agent
+    runtime: docker
+    schedule: "30 3 * * *"   # 03:30 UTC daily (09:00 IST)
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: CLAUDE_MODEL
+        value: claude-sonnet-5-5
+      - key: BRAND_NAME
+        value: "AniM | Cloud & Java Architect"
+      - key: BRAND_HANDLE
+        value: "@archwithanim"

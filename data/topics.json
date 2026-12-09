@@ -1,0 +1,122 @@
+[
+  {
+    "topic": "Circuit breaker pattern",
+    "pillar": "patterns"
+  },
+  {
+    "topic": "CQRS explained simply",
+    "pillar": "patterns"
+  },
+  {
+    "topic": "Saga pattern for distributed transactions",
+    "pillar": "patterns"
+  },
+  {
+    "topic": "Event sourcing: when it helps and when it hurts",
+    "pillar": "patterns"
+  },
+  {
+    "topic": "API gateway vs service mesh",
+    "pillar": "patterns"
+  },
+  {
+    "topic": "Bulkhead pattern",
+    "pillar": "patterns"
+  },
+  {
+    "topic": "Outbox pattern for reliable events",
+    "pillar": "patterns"
+  },
+  {
+    "topic": "Strangler fig pattern for legacy migration",
+    "pillar": "patterns"
+  },
+  {
+    "topic": "Spring Boot vs FastAPI for a REST service",
+    "pillar": "java-vs-python"
+  },
+  {
+    "topic": "Java virtual threads vs Python asyncio",
+    "pillar": "java-vs-python"
+  },
+  {
+    "topic": "Java vs Python for data-heavy backends",
+    "pillar": "java-vs-python"
+  },
+  {
+    "topic": "Maven vs Gradle vs pip/poetry: dependency management compared",
+    "pillar": "java-vs-python"
+  },
+  {
+    "topic": "Design a URL shortener on AWS",
+    "pillar": "cloud-design"
+  },
+  {
+    "topic": "Design a notification system on AWS",
+    "pillar": "cloud-design"
+  },
+  {
+    "topic": "Design a file upload service with S3 and presigned URLs",
+    "pillar": "cloud-design"
+  },
+  {
+    "topic": "Serverless vs containers: how to choose",
+    "pillar": "cloud-design"
+  },
+  {
+    "topic": "Multi-AZ vs multi-region: what you actually need",
+    "pillar": "cloud-design"
+  },
+  {
+    "topic": "Design a rate limiter",
+    "pillar": "cloud-design"
+  },
+  {
+    "topic": "RAG pipeline architecture explained",
+    "pillar": "ai-architecture"
+  },
+  {
+    "topic": "LLM gateway: why you need one",
+    "pillar": "ai-architecture"
+  },
+  {
+    "topic": "AI agent architecture: planner, tools and memory",
+    "pillar": "ai-architecture"
+  },
+  {
+    "topic": "Chunking strategies for RAG",
+    "pillar": "ai-architecture"
+  },
+  {
+    "topic": "Monolith vs microservices: a decision checklist",
+    "pillar": "myths"
+  },
+  {
+    "topic": "3 signs your design is over-engineered",
+    "pillar": "myths"
+  },
+  {
+    "topic": "Why your microservices are secretly a distributed monolith",
+    "pillar": "myths"
+  },
+  {
+    "topic": "Caching strategies: cache-aside vs write-through",
+    "pillar": "fundamentals"
+  },
+  {
+    "topic": "SQL vs NoSQL: how to choose",
+    "pillar": "fundamentals"
+  },
+  {
+    "topic": "Kafka vs RabbitMQ",
+    "pillar": "fundamentals"
+  },
+  {
+    "topic": "How to answer a system design interview question",
+    "pillar": "career"
+  },
+  {
+    "topic": "Solution architect vs software engineer: what changes",
+    "pillar": "career"
+  }
+]
