@@ -1,0 +1,14 @@
+Scalable AWS Notification System
+
+CAPTION:
+Building a reliable notification system is a classic distributed systems challenge. The key is loose coupling. By combining SNS for pub-sub capabilities and SQS for queueing, you protect your downstream services from traffic spikes and ensure messages aren't lost during transient failures. While serverless options like Lambda offer great scalability, remember that you trade some control and potential cost predictability for ease of management. Always map your throughput requirements before choosing the final components for your pipeline. Does your current notification architecture use SQS for buffering, or are you pushing directly to consumers? Let me know below.
+
+#aws #cloudarchitecture #softwareengineering #distributedsystems #systemdesign #cloudcomputing #serverless #sns #sqs #architecturepatterns
+
+REVIEWER NOTES:
+- Corrected terminology from fan-out to subscribe for SNS-to-SQS interaction.
+- Updated diagram labels for technical clarity.
+- Refined trade-off language regarding managed service costs to be more accurate regarding total cost of ownership vs unit costs.
+- Adjusted phrasing on latency to avoid misleading sub-millisecond claims for distributed systems.
+
+Generated with: gemini:gemini-3.1-flash-lite

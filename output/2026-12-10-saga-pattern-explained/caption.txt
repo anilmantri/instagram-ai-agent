@@ -1,0 +1,16 @@
+Saga Pattern Explained
+
+CAPTION:
+Distributed transactions cannot rely on locking across services. The Saga pattern solves this by breaking transactions into smaller, independent local steps. Whether you choose choreography for autonomy or orchestration for centralized control, the core challenge remains the same: designing reliable compensation logic that reverts changes when failures occur. Because Sagas are eventually consistent, they lack standard database isolation, meaning other processes might see partial state. You must ensure your services are idempotent to handle retries safely. Sagas add significant operational complexity; only use them when strictly necessary for distributed workflows.
+
+#softwarearchitecture #microservices #systemdesign #distributedsystems #backendengineering
+
+REVIEWER NOTES:
+- Changed title to be more professional and less clickbaity.
+- Updated Choreography diagram to explicitly show compensation flow.
+- Updated Orchestration diagram to show bidirectional interaction (command/reply).
+- Added missing critical point about lack of isolation in trade-offs.
+- Refined terminology: changed from 'Two-Phase Commit' (which is a valid protocol, just hard to scale) to 'Distributed Transactions'.
+- Shortened hashtags list to relevant professional tags.
+
+Generated with: gemini:gemini-3.1-flash-lite

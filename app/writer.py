@@ -29,6 +29,6 @@ Rules:
 - Plain text only: no emojis, no markdown, no code blocks."""
 
 
-def write_post(topic: str, pillar: str = "") -> dict:
+def write_post(topic: str, pillar: str = "", provider: str | None = None) -> dict:
     user = f"Topic: {topic}\nContent pillar: {pillar or 'general'}\nWrite the carousel post JSON."
-    return validate_post(generate_json(SYSTEM, user))
+    return validate_post(generate_json(SYSTEM, user, provider=provider))

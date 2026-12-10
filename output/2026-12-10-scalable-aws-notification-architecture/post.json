@@ -1,0 +1,113 @@
+{
+  "title": "Scalable AWS Notification Architecture",
+  "slides": [
+    {
+      "type": "cover",
+      "heading": "Designing a Massive Scale Notification System on AWS",
+      "subtitle": "How to deliver millions of messages reliably"
+    },
+    {
+      "type": "content",
+      "heading": "The Core Components",
+      "bullets": [
+        "API Gateway receives notification requests from internal services",
+        "SQS acts as a buffer to decouple ingest from delivery",
+        "Lambda processes messages to handle vendor-specific API logic",
+        "DynamoDB stores delivery status, message history, and user preferences"
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Notification System Flow",
+      "nodes": [
+        {
+          "id": "api",
+          "label": "API Gateway"
+        },
+        {
+          "id": "sqs",
+          "label": "SQS Queue"
+        },
+        {
+          "id": "lambda",
+          "label": "Lambda Worker"
+        },
+        {
+          "id": "db",
+          "label": "DynamoDB"
+        },
+        {
+          "id": "provider",
+          "label": "Push Provider"
+        }
+      ],
+      "edges": [
+        {
+          "from": "api",
+          "to": "sqs",
+          "label": "enqueue"
+        },
+        {
+          "from": "sqs",
+          "to": "lambda",
+          "label": "trigger"
+        },
+        {
+          "from": "lambda",
+          "to": "db",
+          "label": "log/update"
+        },
+        {
+          "from": "lambda",
+          "to": "provider",
+          "label": "send"
+        }
+      ],
+      "caption": "Messages flow from the API through a buffer to ensure reliable processing and load leveling."
+    },
+    {
+      "type": "content",
+      "heading": "Managing Throughput Trade-offs",
+      "bullets": [
+        "SQS buffers load to protect downstream providers but introduces eventual delivery",
+        "Event-driven Lambda scales automatically but requires careful concurrency management to avoid throttling external APIs",
+        "Synchronous delivery is easier but risky during downstream provider outages",
+        "DynamoDB Global Tables provide low-latency reads for distributed users"
+      ]
+    },
+    {
+      "type": "content",
+      "heading": "When NOT to use this",
+      "bullets": [
+        "Avoid this for low-volume apps where synchronous delivery or direct SNS publish suffices",
+        "Do not over-engineer with async queues if real-time low-latency response is mandatory",
+        "Avoid adding a persistent database layer if state tracking is not a product requirement"
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Master your architecture",
+      "subtitle": "Follow for more practical cloud design patterns"
+    }
+  ],
+  "caption": "Building a notification system seems simple until you hit scale. A naive approach will fail under high load or when external providers experience downtime. By decoupling your ingest from your delivery using SQS, you gain the ability to handle traffic spikes and retry failures without losing messages. Always prioritize durability and backpressure handling over raw speed when designing communication channels. This architecture leverages managed AWS primitives to handle scale without infrastructure overhead. What is the biggest challenge you have faced when building event-driven systems on cloud platforms?",
+  "hashtags": [
+    "#aws",
+    "#systemdesign",
+    "#cloudarchitecture",
+    "#softwareengineering",
+    "#backend",
+    "#distributedsystems",
+    "#serverless",
+    "#techstrategy",
+    "#cloudcomputing"
+  ],
+  "review_notes": [
+    "Clarified that Lambda concurrency limits are for protecting downstream providers, not just for scaling.",
+    "Corrected the implication that SQS is only about retries; added emphasis on load leveling/backpressure.",
+    "Refined DynamoDB use case: removed redundant 'preferences' mention from bullets for consistency.",
+    "Updated technical terminology (e.g., 'eventual delivery' instead of 'increases latency' as the primary trade-off).",
+    "Added emphasis on the necessity of backpressure control in event-driven systems."
+  ],
+  "generated_with": "gemini:gemini-3.1-flash-lite"
+}

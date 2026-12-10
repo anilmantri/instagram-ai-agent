@@ -6,7 +6,7 @@ in Telegram. Poll GET /status to see progress or errors.
 import secrets
 import threading
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Security
 from fastapi.responses import RedirectResponse
@@ -38,7 +38,7 @@ def _now() -> str:
 
 
 def _redact(text: str) -> str:
-    for secret in (config.TELEGRAM_BOT_TOKEN, config.ANTHROPIC_API_KEY, config.API_KEY):
+    for secret in (config.TELEGRAM_BOT_TOKEN, config.ANTHROPIC_API_KEY, config.GEMINI_API_KEY, config.API_KEY):
         if secret:
             text = text.replace(secret, "***")
     return text
@@ -73,12 +73,15 @@ def generate(
     send_to_telegram: bool = True,
     review: bool = True,
     sample: bool = False,
+    provider: Optional[Literal["anthropic", "gemini"]] = None,
 ):
-    """Start generating today's post. Leave `topic` empty to use the scheduled topic."""
+    """Start generating today's post. Leave `topic` empty to use the scheduled topic.
+    `provider` overrides LLM_PROVIDER for this run (handy for comparing Gemini and Claude)."""
     if not _lock.acquire(blocking=False):
         raise HTTPException(status_code=409, detail="A job is already running; check GET /status")
     _state.update(state="running", started_at=_now(), finished_at=None, result=None, error=None)
-    background.add_task(_run_job, topic=topic, sample=sample, review=review, telegram=send_to_telegram)
+    background.add_task(_run_job, topic=topic, sample=sample, review=review, telegram=send_to_telegram,
+                        provider=provider)
     return {"status": "started", "check": "/status"}
 
 

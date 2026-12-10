@@ -13,3 +13,8 @@ BRAND_NAME = os.getenv("BRAND_NAME", "AniM | Cloud & Java Architect")
 BRAND_HANDLE = os.getenv("BRAND_HANDLE", "@archwithanim")
 OUTPUT_DIR = os.getenv("OUTPUT_DIR", "output")
 API_KEY = os.getenv("API_KEY", "")  # secret the API requires in the X-API-Key header
+
+# --- LLM provider switch: "anthropic" (paid, Claude) or "gemini" (free tier, good for testing) ---
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "anthropic")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")

@@ -1,0 +1,137 @@
+{
+  "title": "Saga Pattern Explained",
+  "slides": [
+    {
+      "type": "cover",
+      "heading": "Managing Distributed Transactions",
+      "subtitle": "Master the Saga pattern for consistency in microservices"
+    },
+    {
+      "type": "content",
+      "heading": "What Is A Saga",
+      "bullets": [
+        "A sequence of local transactions across services",
+        "Each step updates local data and publishes an event or message",
+        "If a step fails, compensation transactions are triggered to undo previous steps"
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Choreography Saga Flow",
+      "nodes": [
+        {
+          "id": "s1",
+          "label": "Order Service"
+        },
+        {
+          "id": "s2",
+          "label": "Payment Service"
+        },
+        {
+          "id": "s3",
+          "label": "Inventory Service"
+        }
+      ],
+      "edges": [
+        {
+          "from": "s1",
+          "to": "s2",
+          "label": "OrderCreatedEvent"
+        },
+        {
+          "from": "s2",
+          "to": "s3",
+          "label": "PaymentSuccessEvent"
+        },
+        {
+          "from": "s3",
+          "to": "s2",
+          "label": "InventoryFailEvent"
+        },
+        {
+          "from": "s2",
+          "to": "s1",
+          "label": "RefundEvent"
+        }
+      ],
+      "caption": "Services exchange events to trigger the next step or initiate compensation."
+    },
+    {
+      "type": "diagram",
+      "heading": "Orchestration Saga Flow",
+      "nodes": [
+        {
+          "id": "o",
+          "label": "Orchestrator"
+        },
+        {
+          "id": "a",
+          "label": "Service A"
+        },
+        {
+          "id": "b",
+          "label": "Service B"
+        }
+      ],
+      "edges": [
+        {
+          "from": "o",
+          "to": "a",
+          "label": "Command"
+        },
+        {
+          "from": "a",
+          "to": "o",
+          "label": "Reply"
+        },
+        {
+          "from": "o",
+          "to": "b",
+          "label": "Command"
+        }
+      ],
+      "caption": "A centralized coordinator directs workflow and handles error logic."
+    },
+    {
+      "type": "content",
+      "heading": "Trade-offs And Risks",
+      "bullets": [
+        "Provides eventual consistency; read models may reflect intermediate states",
+        "Lacks isolation; requires semantic locking or versioning for concurrent transactions",
+        "Requires idempotent endpoints to handle retry-induced duplicates safely",
+        "Complex to design compensation logic that is guaranteed to succeed"
+      ]
+    },
+    {
+      "type": "content",
+      "heading": "When To Avoid Sagas",
+      "bullets": [
+        "Avoid if your business requirements demand immediate ACID compliance",
+        "Avoid if you can solve the problem with a monolithic database transaction",
+        "Skip if you lack the infrastructure for distributed tracing and monitoring"
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Master System Design",
+      "subtitle": "Save this post and follow for more architectural deep-dives"
+    }
+  ],
+  "caption": "Distributed transactions cannot rely on locking across services. The Saga pattern solves this by breaking transactions into smaller, independent local steps. Whether you choose choreography for autonomy or orchestration for centralized control, the core challenge remains the same: designing reliable compensation logic that reverts changes when failures occur. Because Sagas are eventually consistent, they lack standard database isolation, meaning other processes might see partial state. You must ensure your services are idempotent to handle retries safely. Sagas add significant operational complexity; only use them when strictly necessary for distributed workflows.",
+  "hashtags": [
+    "#softwarearchitecture",
+    "#microservices",
+    "#systemdesign",
+    "#distributedsystems",
+    "#backendengineering"
+  ],
+  "review_notes": [
+    "Changed title to be more professional and less clickbaity.",
+    "Updated Choreography diagram to explicitly show compensation flow.",
+    "Updated Orchestration diagram to show bidirectional interaction (command/reply).",
+    "Added missing critical point about lack of isolation in trade-offs.",
+    "Refined terminology: changed from 'Two-Phase Commit' (which is a valid protocol, just hard to scale) to 'Distributed Transactions'.",
+    "Shortened hashtags list to relevant professional tags."
+  ],
+  "generated_with": "gemini:gemini-3.1-flash-lite"
+}

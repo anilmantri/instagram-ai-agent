@@ -1,0 +1,94 @@
+{
+  "title": "Scalable AWS Notification System",
+  "slides": [
+    {
+      "type": "cover",
+      "heading": "Designing a Scalable Notification System on AWS",
+      "subtitle": "Reliable messaging at scale"
+    },
+    {
+      "type": "content",
+      "heading": "Core Components",
+      "bullets": [
+        "Use Amazon SNS to fan out messages to multiple downstream subscribers",
+        "Integrate SQS to buffer spikes and ensure reliable message processing",
+        "Execute business logic via Lambda functions for event-driven processing",
+        "Store event history in DynamoDB for low-latency lookups"
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "System Flow",
+      "nodes": [
+        {
+          "id": "1",
+          "label": "API"
+        },
+        {
+          "id": "2",
+          "label": "SNS"
+        },
+        {
+          "id": "3",
+          "label": "SQS"
+        },
+        {
+          "id": "4",
+          "label": "Lambda"
+        }
+      ],
+      "edges": [
+        {
+          "from": "1",
+          "to": "2",
+          "label": "Publish"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "label": "Subscribe"
+        },
+        {
+          "from": "3",
+          "to": "4",
+          "label": "Poll/Trigger"
+        }
+      ],
+      "caption": "SNS pushes messages to SQS queues which decouple consumers from producers."
+    },
+    {
+      "type": "content",
+      "heading": "Trade-offs",
+      "bullets": [
+        "Managed services increase operational efficiency but can have higher unit costs at massive scale",
+        "Eventual consistency is inherent in distributed asynchronous architectures",
+        "Avoid this pattern if you require strict low-latency synchronous delivery guarantees"
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Master your architecture",
+      "subtitle": "Follow for more cloud design patterns"
+    }
+  ],
+  "caption": "Building a reliable notification system is a classic distributed systems challenge. The key is loose coupling. By combining SNS for pub-sub capabilities and SQS for queueing, you protect your downstream services from traffic spikes and ensure messages aren't lost during transient failures. While serverless options like Lambda offer great scalability, remember that you trade some control and potential cost predictability for ease of management. Always map your throughput requirements before choosing the final components for your pipeline. Does your current notification architecture use SQS for buffering, or are you pushing directly to consumers? Let me know below.",
+  "hashtags": [
+    "#aws",
+    "#cloudarchitecture",
+    "#softwareengineering",
+    "#distributedsystems",
+    "#systemdesign",
+    "#cloudcomputing",
+    "#serverless",
+    "#sns",
+    "#sqs",
+    "#architecturepatterns"
+  ],
+  "review_notes": [
+    "Corrected terminology from fan-out to subscribe for SNS-to-SQS interaction.",
+    "Updated diagram labels for technical clarity.",
+    "Refined trade-off language regarding managed service costs to be more accurate regarding total cost of ownership vs unit costs.",
+    "Adjusted phrasing on latency to avoid misleading sub-millisecond claims for distributed systems."
+  ],
+  "generated_with": "gemini:gemini-3.1-flash-lite"
+}
