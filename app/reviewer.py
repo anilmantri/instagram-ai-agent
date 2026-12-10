@@ -15,6 +15,6 @@ extra key "review_notes": a list of short strings describing what you changed or
 (empty list if nothing needed changing). Do not add emojis or markdown."""
 
 
-def review_post(post: dict) -> dict:
-    reviewed = generate_json(SYSTEM, "Post to review:\n" + json.dumps(post, indent=2))
+def review_post(post: dict, provider: str | None = None) -> dict:
+    reviewed = generate_json(SYSTEM, "Post to review:\n" + json.dumps(post, indent=2), provider=provider)
     return validate_post(reviewed)

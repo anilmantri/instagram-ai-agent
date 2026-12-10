@@ -7,6 +7,12 @@ services:
     envVars:
       - key: API_KEY
         generateValue: true      # Render creates a random secret; read it in the dashboard
+      - key: LLM_PROVIDER
+        value: gemini            # testing on the free tier; change to "anthropic" for production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: TELEGRAM_BOT_TOKEN

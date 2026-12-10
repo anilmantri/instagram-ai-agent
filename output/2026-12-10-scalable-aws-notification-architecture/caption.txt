@@ -1,0 +1,15 @@
+Scalable AWS Notification Architecture
+
+CAPTION:
+Building a notification system seems simple until you hit scale. A naive approach will fail under high load or when external providers experience downtime. By decoupling your ingest from your delivery using SQS, you gain the ability to handle traffic spikes and retry failures without losing messages. Always prioritize durability and backpressure handling over raw speed when designing communication channels. This architecture leverages managed AWS primitives to handle scale without infrastructure overhead. What is the biggest challenge you have faced when building event-driven systems on cloud platforms?
+
+#aws #systemdesign #cloudarchitecture #softwareengineering #backend #distributedsystems #serverless #techstrategy #cloudcomputing
+
+REVIEWER NOTES:
+- Clarified that Lambda concurrency limits are for protecting downstream providers, not just for scaling.
+- Corrected the implication that SQS is only about retries; added emphasis on load leveling/backpressure.
+- Refined DynamoDB use case: removed redundant 'preferences' mention from bullets for consistency.
+- Updated technical terminology (e.g., 'eventual delivery' instead of 'increases latency' as the primary trade-off).
+- Added emphasis on the necessity of backpressure control in event-driven systems.
+
+Generated with: gemini:gemini-3.1-flash-lite

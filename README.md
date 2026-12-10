@@ -22,6 +22,20 @@ python -m app.main --sample --no-telegram   # render the built-in sample into ./
 - `TELEGRAM_CHAT_ID`: message your bot once, then open
   `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `message.chat.id`
 
+## Choose the AI provider (test free, run paid later)
+Set `LLM_PROVIDER` in `.env`:
+
+| Value | Use | Key needed |
+|---|---|---|
+| `gemini` | Testing on Google's free tier (`GEMINI_MODEL`, default `gemini-3.1-flash-lite`) | `GEMINI_API_KEY` from aistudio.google.com |
+| `anthropic` (default) | Production with paid Claude (`CLAUDE_MODEL`) | `ANTHROPIC_API_KEY` |
+
+Moving to production is one line: change `LLM_PROVIDER=gemini` to `anthropic`. For a single run use
+`python -m app.main --provider gemini --no-telegram`, or the `provider` option on `POST /generate`.
+Every post records which model made it ("Generated with: ..." in the Telegram message) so you can
+compare the two on the same topic. Free-tier limits, models and data terms change, so check Google's
+pricing page; on the free tier Google may use your prompts to improve its products.
+
 ## Everyday use
 ```bash
 python -m app.main                              # today's topic -> Telegram
